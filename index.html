@@ -772,6 +772,13 @@ h1{font:400 clamp(46px,10vw,76px)/1.05 var(--brush);margin:0 0 6px;text-shadow:0
 #me input{flex:1;height:100%;border:0;background:none;font-size:16px}
 #me select{width:100%;padding:0 8px}
 #ask #today{font-size:14px;margin:0 0 10px;color:var(--lamp)}
+#row{display:flex;gap:10px}
+#what{flex:1;height:54px;border:0;border-radius:6px;padding:0 16px;background:#fff6e2;color:#241a0c;font-size:17px}
+#go{height:54px;padding:0 24px;border:0;border-radius:6px;background:var(--red);color:#fff;font-weight:700;font-size:17px;white-space:nowrap}
+#go:hover{background:#dd2c26}
+#tips{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
+#tips button{border:1px solid #ffc86188;background:#0a1a1ccc;border-radius:6px;padding:0 4px;font-size:16px;color:var(--lamp)}
+#tips button[aria-pressed=true]{background:var(--lamp);border-color:var(--lamp);color:#241a0c;font-weight:700}
 #chat{background:#0e2325;border:1px solid #ffffff1f;border-radius:10px;overflow:hidden;align-self:start}
 #chat h3{margin:0;padding:12px 16px;background:#17383a;font-size:16px;color:var(--ink);text-align:center}
 #votes{list-style:none;margin:0;padding:14px 12px 18px;display:flex;flex-direction:column;gap:14px;min-height:300px}
@@ -796,6 +803,19 @@ h1{font:400 clamp(46px,10vw,76px)/1.05 var(--brush);margin:0 0 6px;text-shadow:0
 #fish p{margin:0;font-size:15px;line-height:1.5}
 .gd{position:absolute;left:34px;top:0;color:var(--lamp);font-weight:700;pointer-events:none;animation:up .8s ease-out forwards}
 @keyframes up{to{transform:translateY(-54px);opacity:0}}
+#ma{display:none}[data-s=ma] header{display:none}
+[data-s=ma] #ma{display:grid;grid-template-columns:minmax(0,520px) minmax(0,420px);gap:clamp(20px,4vw,56px);justify-content:center;align-items:center;min-height:min(100svh,820px);padding:clamp(16px,3vw,32px)}
+#face{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:1;background:#0e2325}
+#face img{width:100%;height:100%;object-fit:cover;display:block;animation:lean 7s ease-out both}
+@keyframes lean{from{transform:scale(1)}to{transform:scale(1.12)}}
+#ma h2{margin:0 0 14px;font:400 clamp(34px,5vw,52px)/1.2 var(--brush);color:var(--lamp)}
+#ma p{margin:0 0 16px;font-size:18px;line-height:1.6}#ma small{display:block;font-size:14px;color:#a9b5ae;line-height:1.6;margin-top:18px}
+#read,#more{display:flex;flex-wrap:wrap;gap:10px}#read[hidden],#more[hidden]{display:none}
+#ma button,#tohorse,#ask #askma{border:0;border-radius:6px;padding:12px 18px;font:700 16px/1.2 inherit;font-family:inherit;background:#fdf3dc;color:#241a0c;cursor:pointer}
+#ma #nextma{background:var(--red);color:#fff}
+#ask #askma{background:none;color:var(--lamp);text-decoration:underline;text-underline-offset:5px;padding:10px;margin-top:6px}
+@media(max-width:760px){[data-s=ma] #ma{grid-template-columns:minmax(0,1fr);align-content:start;gap:18px}#face{max-height:52svh;width:min(100%,52svh);margin:auto}}
+@media(prefers-reduced-motion:reduce){#face img{animation:none}}
 @media(max-width:560px){header::after{background:linear-gradient(#0a1a1c66,#0a1a1c00 14%,#0a1a1c00 26%,#0a1a1ce6 46%,#0a1a1c 62%)}#tips{grid-template-columns:repeat(3,1fr)}#me{grid-template-columns:repeat(6,1fr)}#me label{grid-column:span 4}#me #hr{grid-column:span 2}#me #xz,#me #sx{grid-column:span 3}}
 #got{display:none;min-height:100svh;padding:28px max(16px,5vw) 40px;background:linear-gradient(#13292a,var(--night))}
 [data-s=got] header{display:none}
@@ -832,13 +852,14 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var
   <div id="tips" role="group" aria-label="想问什么"></div>
   <div id="me"><label>生日<input id="bd" type="date" min="1920-01-01"></label><select id="hr" aria-label="出生时辰"></select><select id="xz" aria-label="星座"></select><select id="sx" aria-label="生肖"></select></div>
   <p id="today"></p>
-  <div id="row"><input id="what" maxlength="12" placeholder="写具体点，不写也行" aria-label="具体想问的事，可以不写"><button id="go">发到群里</button></div></form>
+  <div id="row"><input id="what" maxlength="12" placeholder="写具体点，不写也行" aria-label="具体想问的事，可以不写"><button id="go">发到群里</button></div><button id="askma" type="button">不找大师了，直接问马</button></form>
 </header>
 <main id="got"><div id="chat"><h3>遇事拜一拜群</h3><ul id="votes" aria-live="polite"></ul></div>
 <div id="end"><span id="lv"></span><h2 id="name"></h2><p id="say"></p>
 <div id="fish"><button id="tap" type="button" aria-label="敲木鱼"><svg viewBox="0 0 96 80" width="76" height="64" aria-hidden="true"><path d="M8 50C8 24 28 12 50 12s38 14 38 34-18 26-42 26S8 68 8 50Z" fill="#c4201b"/><path d="M10 52c22 6 46 6 76-8" fill="none" stroke="#5e0d0a" stroke-width="7" stroke-linecap="round"/><circle cx="34" cy="32" r="5" fill="#ffc861"/><path d="M62 24q10 4 14 14" fill="none" stroke="#ffc861" stroke-width="4" stroke-linecap="round"/></svg></button><p id="fishsay"></p></div>
-<img id="fu" alt="求到的黄符"><dl><dt>宜</dt><dd id="yi"></dd><dt>忌</dt><dd id="ji"></dd></dl><h3>这支道签的来历</h3><p id="from"></p><div id="act"><button id="again">再算一次</button><button id="new">换件事问</button><button id="copy">复制结果</button></div><p id="note"></p></div></main>
-<footer><details><summary>偷看签筒里的 12 支签</summary><div id="all"></div></details><div>八字和星座按历法推算，解读和签文是我们编的，签的来历出自公开报道。生日只在你的手机里算，不会上传。求签图个乐，日子还得自己过。</div></footer>
+<img id="fu" alt="求到的黄符"><dl><dt>宜</dt><dd id="yi"></dd><dt>忌</dt><dd id="ji"></dd></dl><h3>这支道签的来历</h3><p id="from"></p><div id="act"><button id="again">再算一次</button><button id="new">换件事问</button><button id="tohorse">问问马</button><button id="copy">复制结果</button></div><p id="note"></p></div></main>
+<main id="ma"><div id="face"><img id="mapic" alt=""></div><div><h2 id="maq"></h2><p id="mat" aria-live="polite"></p><div id="read"><button data-r="0">它说行</button><button data-r="1">它说不行</button><button data-r="2">它想吃胡萝卜</button></div><div id="more"><button id="nextma">换匹马问</button><button id="back">回去找大师</button></div><small id="mas"></small></div></main>
+<footer><details><summary>偷看签筒里的 12 支签</summary><div id="all"></div></details><div>八字和星座按历法推算，解读和签文是我们编的，签的来历出自公开报道。问马用的是免费授权的马照片，都是群演，不是 Calypso 本马。生日只在你的手机里算，不会上传。求签图个乐，日子还得自己过。</div></footer>
 <script>
 {
 const L=[
@@ -959,6 +980,17 @@ $('bd').addEventListener('change',fill);$('hr').addEventListener('change',fill);
 $('ask').addEventListener('submit',e=>{e.preventDefault();$('what').blur();go()});
 $('tips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){scene(+b.dataset.i);$('tips').children[S].focus()}});
 $('all').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!busy){card=[Math.random()*22|0,Math.random()<.4];show(+b.dataset.i,true)}});
+// ask a horse: it never answers, the visitor reads its face
+const MA=['一匹棕马，正面盯着你','一匹白马，张着嘴','一匹马，把鼻子怼到了镜头上','一匹马，斜着眼看你','一匹马，隔着栏杆看你','一匹马，刘海挡住了眼睛','一匹小马，闭着眼','一匹马，露出半张脸看你','一匹马，趴在铁丝网后面'];
+const LOOK=['它看着你，没说话。','它张了张嘴，又没说。','它凑过来闻了闻你的问题，没说话。','它瞥了你一眼，没说话。','它隔着栏杆想了想，没说话。','它的眼睛被刘海挡住了，但它在听。','它闭上眼，好像在想，也可能睡着了。','它露出半张脸，没说话。','它往远处看了一眼，没说话。'];
+const TELL=[['那就是行。','这话可不是它说的，是你自己看出来的。你问之前，八成就想好了。'],['那就先别。','马没拦你，是你自己心里在打鼓。先弄明白在担心啥，再动手。'],['那先吃饭。','拿不定主意的事，吃饱了再想，往往就没那么难了。']];
+let herd=[],asked=0,mk=0;
+async function ma(){const me=++mk,q=$('what').value.trim();if(!herd.length)herd=MA.map((_,i)=>i).sort(()=>Math.random()-.5);const i=herd.pop();asked++;
+ B.dataset.s='ma';scrollTo(0,0);$('maq').textContent=(q||'这件事')+(/[吗么啥]$|[会能行]不[会能行]|要不要/.test(q)?'？':'，你怎么看？');$('read').hidden=$('more').hidden=true;$('mas').textContent='';$('mat').textContent='它在想……';
+ const o=$('mapic'),m=o.cloneNode();m.src=`horse/${i+1}.jpg`;m.alt=MA[i];o.replaceWith(m);knock(180);await wait(1900);if(me!==mk)return;
+ $('mat').textContent=LOOK[i]+'你看它这表情，是什么意思？';$('read').hidden=false;$('mas').textContent=asked>3?`这是第 ${asked} 匹了，你是不是就想听一句「行」？`:'Anthropic 的 CEO 就是这么干的，把大事讲给马听，再看它的表情。'}
+$('askma').addEventListener('click',ma);$('tohorse').addEventListener('click',ma);$('nextma').addEventListener('click',ma);$('back').addEventListener('click',()=>{mk++;B.dataset.s='ask';scrollTo(0,0)});
+$('read').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;knock(420);const t=TELL[b.dataset.r];$('mat').innerHTML=`<b>${t[0]}</b><br>${t[1]}`;$('read').hidden=true;$('more').hidden=false;$('mas').textContent='马全程一句话没说。Amodei 说，这招出奇地管用。'});
 $('again').addEventListener('click',go);
 $('chat').addEventListener('click',()=>{if(B.dataset.done==='0')skip=true});
 $('tap').addEventListener('click',async()=>{if(!cur||B.dataset.done!=='1')return;merit++;knock(700);const g=document.createElement('span');g.className='gd';g.textContent='功德 +1';$('fish').append(g);setTimeout(()=>g.remove(),800);
